@@ -3,7 +3,7 @@
         <!-- Kolom Gambar -->
         <div class="w-full md:w-1/2 bg-cover bg-center" style="background-image: url('{{ asset('assets/mika-baumeister-o-oqR_WmqJU-unsplash.jpg') }}');">
             <div class="h-full bg-black/50 p-8 flex flex-col justify-end">
-                <h1 class="text-white text-4xl font-bold">Tigis Rent</h1>
+                <h1 class="text-white text-4xl font-bold">Seven Rent</h1>
                 <p class="text-gray-300 mt-2">Masuk untuk memulai sesi bermain Anda.</p>
             </div>
         </div>
