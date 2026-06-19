@@ -4,7 +4,7 @@
     {{-- ============================================= --}}
     <div x-data="{ open: true }" class="flex flex-col w-64 bg-slate-900 text-gray-100 transition-all duration-300 ease-in-out" :class="{'w-64': open, 'w-20': !open}">
         <div class="flex items-center justify-between h-16 px-4 border-b border-slate-700">
-            <span class="font-bold text-lg text-white" :class="{'hidden': !open}">Tigis Rent</span>
+            <span class="font-bold text-lg text-white" :class="{'hidden': !open}">Seven Rent</span>
             <button @click="open = !open" class="p-2 rounded-md hover:bg-slate-700 focus:outline-none focus:bg-slate-700">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
@@ -44,7 +44,7 @@
                     <!-- Logo -->
                     <div class="shrink-0 flex items-center">
                         <a href="{{ route('dashboard') }}" class="text-2xl font-bold text-gray-800">
-                           Tigis Rent
+                           Seven Rent
                         </a>
                     </div>
                 </div>
