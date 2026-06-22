@@ -159,23 +159,6 @@
             </div>
         </section>
 
-        <!-- Menu Section -->
-        <section id="menu" class="py-20 bg-blue-900 text-white scroll-mt-24 md:scroll-mt-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-on-scroll">
-                <div class="text-center animate-fade-in-up">
-                    <h2 class="text-3xl font-bold">Menu Makanan & Minuman</h2>
-                    <p class="mt-4 text-lg text-blue-200">Temani sesi bermainmu dengan hidangan spesial dari kami.</p>
-                </div>
-                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">
-                    <div class="space-y-2 animate-fade-in-up animate-delay-100"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Indomie Goreng Special</h3><p class="font-semibold text-lg text-yellow-300">Rp 15k</p></div><p class="text-blue-200">Indomie goreng dengan telur, sayuran, dan sosis.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-200"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Kentang Goreng</h3><p class="font-semibold text-lg text-yellow-300">Rp 12k</p></div><p class="text-blue-200">Kentang goreng renyah dengan saus pilihan.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-300"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Roti Bakar Coklat Keju</h3><p class="font-semibold text-lg text-yellow-300">Rp 10k</p></div><p class="text-blue-200">Roti bakar dengan topping coklat dan keju melimpah.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-400"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Es Teh Manis</h3><p class="font-semibold text-lg text-yellow-300">Rp 5k</p></div><p class="text-blue-200">Teh manis dingin yang menyegarkan.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-500"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Kopi Susu Gula Aren</h3><p class="font-semibold text-lg text-yellow-300">Rp 18k</p></div><p class="text-blue-200">Perpaduan kopi, susu, dan manisnya gula aren.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-500"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Aneka Jus Buah</h3><p class="font-semibold text-lg text-yellow-300">Rp 15k</p></div><p class="text-blue-200">Jus segar dari buah pilihan (mangga, alpukat, jeruk).</p></div>
-                </div>
-            </div>
-        </section>
 
         <!-- Konsol Tersedia Section -->
         <section id="konsol" class="py-20 bg-white scroll-mt-24 md:scroll-mt-28">
@@ -235,8 +218,7 @@
                     <p class="mt-4 text-lg text-gray-600">Kunjungi kami langsung di lokasi yang strategis dan mudah dijangkau.</p>
                 </div>
                 <div class="mt-12 rounded-lg shadow-lg overflow-hidden animate-fade-in-up animate-delay-200">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.471696952725!2d106.8245840153472!3d-6.20162099551061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fd540de55!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1662542512345!5m2!1sid!2sid" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.6475577928227!2d110.39242279999999!3d-7.0506356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b3a1e3a1529%3A0x4cda1f81771c5e97!2sUniversitas%20Negeri%20Semarang%20(UNNES)!5e0!3m2!1sid!2sid!4v1782106997657!5m2!1sid!2sid" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </section>
     </main>
