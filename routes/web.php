@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Booking;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -9,7 +10,6 @@ use App\Http\Controllers\Admin\ConsoleController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\BookingController;
-// 1. Memberikan nama alias untuk setiap controller
 use App\Http\Controllers\Customer\TestimonialController as CustomerTestimonialController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 
@@ -68,6 +68,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth'])->group(function () {
+
+    Route::get('/payment/{booking}', function (Booking $booking) {
+
+        return view('customer.payment', compact('booking'));
+    })->name('payment.form');
 });
 
 

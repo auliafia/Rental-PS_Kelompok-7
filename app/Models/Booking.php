@@ -15,7 +15,7 @@ class Booking extends Model
         'total_price',
         'status',
         'unit_number',
-        'payment_url',
+        'payment_proof',//ubah jadi payment proof
     ];
 
     // Relasi ke User dan Console

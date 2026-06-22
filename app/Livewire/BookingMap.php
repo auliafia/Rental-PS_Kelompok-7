@@ -74,6 +74,7 @@ class BookingMap extends Component
         ]);
 
         $console = Console::find($this->selectedConsoleId);
+
         $start = new \DateTime($this->startTime);
         $end = new \DateTime($this->endTime);
 
@@ -86,7 +87,7 @@ class BookingMap extends Component
 
         $total_price = $hours * $console->price_per_hour;
 
-        // 1. Buat record booking terlebih dahulu dengan status 'unpaid'
+        // Simpan booking
         $booking = Booking::create([
             'user_id' => Auth::id(),
             'console_id' => $this->selectedConsoleId,
@@ -94,40 +95,10 @@ class BookingMap extends Component
             'end_time' => $this->endTime,
             'total_price' => $total_price,
             'unit_number' => $this->selectedUnit,
-            'status' => 'unpaid', // Status awal adalah belum dibayar
+            'status' => 'waiting_payment',
         ]);
 
-        // 2. Konfigurasi Midtrans
-        \Midtrans\Config::$serverKey = config('midtrans.server_key');
-        \Midtrans\Config::$isProduction = config('midtrans.is_production');
-        \Midtrans\Config::$isSanitized = true;
-        \Midtrans\Config::$is3ds = true;
-
-        // 3. Siapkan detail transaksi untuk dikirim ke Midtrans
-        $params = [
-            'transaction_details' => [
-                'order_id' => 'RENTAL-' . $booking->id . '-' . time(), // Order ID unik
-                'gross_amount' => $booking->total_price,
-            ],
-            'customer_details' => [
-                'first_name' => $booking->user->name,
-                'email' => $booking->user->email,
-            ],
-        ];
-
-        // 4. Dapatkan URL pembayaran (Snap Token) dari Midtrans
-        $paymentUrl = \Midtrans\Snap::createTransaction($params)->redirect_url;
-
-        // 5. Simpan URL pembayaran ke record booking kita
-        $booking->payment_url = $paymentUrl;
-        $booking->save();
-
-        // 6. Arahkan pengguna ke halaman pembayaran Midtrans
-        return redirect()->to($paymentUrl);
-    }
-
-    public function render()
-    {
-        return view('livewire.booking-map');
+        // Redirect ke halaman pembayaran manual
+        return redirect()->route('payment.form', $booking->id);
     }
 }
