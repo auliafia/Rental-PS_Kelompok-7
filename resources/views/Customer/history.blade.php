@@ -95,15 +95,21 @@
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-center">
-                                            @if($booking->status == 'unpaid' && $booking->payment_url)
-                                                <a href="{{ $booking->payment_url }}" class="text-green-600 hover:text-green-900" target="_blank">
-                                                    Bayar Sekarang
-                                                </a>
-                                            @elseif($booking->status == 'completed' && !$booking->testimonial)
+                                            @if (in_array($booking->status, ['unpaid', 'waiting_payment']))
+                                                @if ($booking->payment_url)
+                                                    <a href="{{ $booking->payment_url }}" class="text-green-600 hover:text-green-900" target="_blank">
+                                                        Bayar Sekarang
+                                                    </a>
+                                                @else
+                                                    <a href="{{ route('payment.form', $booking) }}" class="text-green-600 hover:text-green-900">
+                                                        Bayar Sekarang
+                                                    </a>
+                                                @endif
+                                            @elseif ($booking->status == 'completed' && !$booking->testimonial)
                                                 <a href="{{ route('customer.testimonials.create', $booking) }}" class="text-indigo-600 hover:text-indigo-900">
                                                     Beri Ulasan
                                                 </a>
-                                            @elseif($booking->testimonial)
+                                            @elseif ($booking->testimonial)
                                                 <span class="text-gray-500">Sudah diulas</span>
                                             @else
                                                 -
@@ -124,4 +130,5 @@
             </div>
         </div>
     </div>
+
 </x-app-layout>

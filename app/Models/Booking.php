@@ -10,12 +10,12 @@ class Booking extends Model
     protected $fillable = [
         'user_id',
         'console_id',
+        'unit_number',
         'start_time',
         'end_time',
         'total_price',
         'status',
-        'unit_number',
-        'payment_proof',//ubah jadi payment proof
+        'payment_proof',
     ];
 
     // Relasi ke User dan Console

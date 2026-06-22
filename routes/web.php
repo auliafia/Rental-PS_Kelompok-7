@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Booking;
+use App\Http\Controllers\Customer\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -77,6 +78,11 @@ Route::middleware(['auth'])->group(function () {
         return view('customer.payment', compact('booking'));
     })->name('payment.form');
 });
+
+Route::post(
+    '/payment/{booking}/upload',
+    [PaymentController::class, 'upload']
+)->name('payment.upload');
 
 
 require __DIR__ . '/auth.php';
