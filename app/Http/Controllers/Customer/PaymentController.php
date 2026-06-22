@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
+    public function form(Booking $booking)
+    {
+        return view('customer.payment', compact('booking'));
+    }
+
     public function upload(Request $request, Booking $booking)
     {
         $request->validate([

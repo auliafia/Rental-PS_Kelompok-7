@@ -72,17 +72,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/payment/{booking}', [PaymentController::class, 'form'])->name('payment.form');
 
-    Route::get('/payment/{booking}', function (Booking $booking) {
-
-        return view('customer.payment', compact('booking'));
-    })->name('payment.form');
+    Route::post('/payment/{booking}/upload', [PaymentController::class, 'upload'])->name('payment.upload');
 });
-
-Route::post(
-    '/payment/{booking}/upload',
-    [PaymentController::class, 'upload']
-)->name('payment.upload');
 
 
 require __DIR__ . '/auth.php';

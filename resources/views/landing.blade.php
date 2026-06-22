@@ -127,7 +127,8 @@
                     <p class="mt-4 text-lg text-gray-600">Lihat unit mana yang sedang digunakan dan kapan akan tersedia.</p>
                 </div>
                 <div class="mt-12 space-y-8">
-                    @forelse($consoles as $console)
+                    <!-- Console Cards -->
+                    @forelse($allConsoles as $console) <!-- eror disini-->
                         <div class="flex flex-col items-center animate-fade-in-up">
                             <h3 class="text-xl font-bold mb-4 text-gray-800">{{ $console->name }}</h3>
                             <div class="flex flex-wrap justify-center gap-4">
@@ -218,8 +219,8 @@
                     <p class="mt-4 text-lg text-gray-600">Kunjungi kami langsung di lokasi yang strategis dan mudah dijangkau.</p>
                 </div>
                 <div class="mt-12 rounded-lg shadow-lg overflow-hidden animate-fade-in-up animate-delay-200">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.6475577928227!2d110.39242279999999!3d-7.0506356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b3a1e3a1529%3A0x4cda1f81771c5e97!2sUniversitas%20Negeri%20Semarang%20(UNNES)!5e0!3m2!1sid!2sid!4v1782106997657!5m2!1sid!2sid" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.6475577928227!2d110.39242279999999!3d-7.0506356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b3a1e3a1529%3A0x4cda1f81771c5e97!2sUniversitas%20Negeri%20Semarang%20(UNNES)!5e0!3m2!1sid!2sid!4v1782106997657!5m2!1sid!2sid" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></iframe> <!-- eror disini -->
+                </div>
         </section>
     </main>
 

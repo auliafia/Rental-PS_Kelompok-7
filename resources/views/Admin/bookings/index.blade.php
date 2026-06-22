@@ -114,7 +114,7 @@
                                                 {{ ucfirst(str_replace('_', ' ', $booking->status)) }}
                                             </span>
                                         </td>
-                                        
+                                        <!-- Actions -->
                                         <td class="px-6 py-4 text-sm font-medium">
                                             <div class="flex flex-wrap gap-2">
                                                 @if (in_array($booking->status, ['unpaid', 'waiting_verification', 'waiting_payment', 'pending']))
@@ -122,14 +122,14 @@
                                                     @csrf
                                                     @method('PATCH')
                                                     <button type="submit" class="text-white bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-xs transition">
-                                                        ✓ Konfirmasi
+                                                        Konfirmasi
                                                     </button>
                                                 </form>
                                                 <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST" class="inline confirm-form" data-action="Batalkan">
                                                     @csrf
                                                     @method('PATCH')
                                                     <button type="submit" class="text-white bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-xs transition">
-                                                        ✗ Batalkan
+                                                        Batalkan
                                                     </button>
                                                 </form>
                                             @elseif ($booking->status == 'confirmed')
@@ -137,7 +137,7 @@
                                                     @csrf
                                                     @method('PATCH')
                                                     <button type="submit" class="text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-xs transition">
-                                                        ✓ Selesaikan
+                                                        Selesaikan
                                                     </button>
                                                 </form>
                                             @else
