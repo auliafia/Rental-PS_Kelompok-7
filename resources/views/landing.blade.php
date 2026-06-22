@@ -159,23 +159,6 @@
             </div>
         </section>
 
-        <!-- Menu Section -->
-        <section id="menu" class="py-20 bg-blue-900 text-white scroll-mt-24 md:scroll-mt-28">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-on-scroll">
-                <div class="text-center animate-fade-in-up">
-                    <h2 class="text-3xl font-bold">Menu Makanan & Minuman</h2>
-                    <p class="mt-4 text-lg text-blue-200">Temani sesi bermainmu dengan hidangan spesial dari kami.</p>
-                </div>
-                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10">
-                    <div class="space-y-2 animate-fade-in-up animate-delay-100"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Indomie Goreng Special</h3><p class="font-semibold text-lg text-yellow-300">Rp 15k</p></div><p class="text-blue-200">Indomie goreng dengan telur, sayuran, dan sosis.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-200"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Kentang Goreng</h3><p class="font-semibold text-lg text-yellow-300">Rp 12k</p></div><p class="text-blue-200">Kentang goreng renyah dengan saus pilihan.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-300"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Roti Bakar Coklat Keju</h3><p class="font-semibold text-lg text-yellow-300">Rp 10k</p></div><p class="text-blue-200">Roti bakar dengan topping coklat dan keju melimpah.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-400"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Es Teh Manis</h3><p class="font-semibold text-lg text-yellow-300">Rp 5k</p></div><p class="text-blue-200">Teh manis dingin yang menyegarkan.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-500"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Kopi Susu Gula Aren</h3><p class="font-semibold text-lg text-yellow-300">Rp 18k</p></div><p class="text-blue-200">Perpaduan kopi, susu, dan manisnya gula aren.</p></div>
-                    <div class="space-y-2 animate-fade-in-up animate-delay-500"><div class="flex justify-between border-b border-dashed border-blue-700 pb-2"><h3 class="font-semibold text-lg">Aneka Jus Buah</h3><p class="font-semibold text-lg text-yellow-300">Rp 15k</p></div><p class="text-blue-200">Jus segar dari buah pilihan (mangga, alpukat, jeruk).</p></div>
-                </div>
-            </div>
-        </section>
 
         <!-- Konsol Tersedia Section -->
         <section id="konsol" class="py-20 bg-white scroll-mt-24 md:scroll-mt-28">
