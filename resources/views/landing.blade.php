@@ -32,7 +32,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Brand -->
-                <a href="#" class="text-2xl font-bold text-blue-600">Tigis Rent</a>
+                <a href="#" class="text-2xl font-bold text-blue-600">Seven Rent</a>
 
                 <!-- Desktop menu -->
                 <div class="hidden md:flex items-center gap-2">
@@ -88,15 +88,15 @@
 
     <!-- Hero Section -->
     <header class="animate-on-scroll is-visible">
-        <div class="relative h-[80vh] bg-cover bg-center" style="background-image:url('/assets/fabian-albert-ePJUCF48vgo-unsplash.jpg');">
+        <div class="relative h-[80vh] bg-cover bg-center" style="background-image:url('/assets/game.jpg');">
             <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center text-white p-4">
                 <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade-in-up">Sewa Playstation & Cafe Terbaik</h1>
-                <p class="text-lg md:text-xl mb-8 max-w-2xl animate-fade-in-up animate-delay-200">Nikmati pengalaman bermain game terbaik dengan konsol terbaru, fasilitas lengkap, dan menu spesial dari cafe kami.</p>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl animate-fade-in-up animate-delay-200">Rasakan sensasi bermain game tanpa batas dengan koleksi konsol PlayStation terbaik, ruang bermain yang nyaman, dan pelayanan yang siap menemani waktu santaimu.</p>
                 <div class="flex space-x-4 animate-fade-in-up animate-delay-400">
                     <a href="#lokasi" class="bg-white text-blue-900 px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-200 transition-all duration-300 transform hover:scale-105">Lihat Peta Lokasi</a>
                     <a href="{{ route('login') }}" class="bg-blue-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition-all duration-300 transform hover:scale-105">Booking / Login</a>
                 </div>
-            </div>
+            </div> 
         </div>
     </header>
 
