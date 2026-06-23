@@ -24,5 +24,8 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password123'),
             'role' => 'customer',
         ]);
+
+        // Membuat Konsol
+        $this->call(ConsoleSeeder::class);
     }
 }

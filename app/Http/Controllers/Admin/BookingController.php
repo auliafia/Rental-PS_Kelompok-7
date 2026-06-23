@@ -3,50 +3,96 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Booking;
+use App\Models\Console;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Notifications\BookingConfirmed; // Akan kita buat di langkah berikutnya
-use App\Notifications\BookingCancelled; // Opsional, jika Anda ingin notif pembatalan
+use App\Notifications\BookingConfirmed;
+use App\Notifications\BookingCancelled;
 
 class BookingController extends Controller
 {
-    // Menampilkan daftar semua booking
-    public function index()
+    /**
+     * Menampilkan daftar semua booking dengan filter, search, dan pagination
+     */
+    public function index(Request $request)
     {
-        // Gunakan `with` untuk Eager Loading, menghindari N+1 query problem
-        $bookings = Booking::with(['user', 'console'])->latest()->get();
-        return view('admin.bookings.index', compact('bookings'));
+        $query = Booking::with(['user', 'console']);
+
+        // Filter berdasarkan status
+        if ($request->filled('status') && $request->status !== '') {
+            $query->where('status', $request->status);
+        }
+
+        // Search berdasarkan nama pelanggan
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('user', function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%");
+            })->orWhereHas('console', function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%");
+            });
+        }
+
+        // Pagination
+        $bookings = $query->latest()->paginate(10);
+
+        // Get status untuk filter dropdown
+        $statuses = ['unpaid', 'confirmed', 'completed', 'cancelled'];
+
+        return view('admin.bookings.index', compact('bookings', 'statuses'));
     }
 
-    // Mengonfirmasi booking
+    /**
+     * Mengonfirmasi booking
+     * - Ubah status booking menjadi 'confirmed'
+     * - Ubah status console menjadi 'booked'
+     */
     public function confirm(Booking $booking)
     {
         $booking->status = 'confirmed';
         $booking->save();
 
-        // Kirim notifikasi ke user (Langkah 8)
+        // Update status console menjadi 'booked'
+        $booking->console->status = 'booked';
+        $booking->console->save();
+
+        // Kirim notifikasi ke user
         $booking->user->notify(new BookingConfirmed($booking));
 
-        return redirect()->route('admin.bookings.index')->with('success', 'Booking berhasil dikonfirmasi.');
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking berhasil dikonfirmasi dan console diperbarui.');
     }
 
-    // Membatalkan booking
+    /**
+     * Membatalkan booking
+     * - Ubah status booking menjadi 'cancelled'
+     * - Ubah status console menjadi 'available'
+     */
     public function cancel(Booking $booking)
     {
         $booking->status = 'cancelled';
         $booking->save();
 
-        // Opsional: Kirim notifikasi pembatalan
-        // $booking->user->notify(new BookingCancelled($booking));
+        // Update status console menjadi 'available'
+        $booking->console->status = 'available';
+        $booking->console->save();
 
-        return redirect()->route('admin.bookings.index')->with('success', 'Booking berhasil dibatalkan.');
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking berhasil dibatalkan dan console dikembalikan.');
     }
 
-    //status complete bookings
+    /**
+     * Menyelesaikan booking
+     * - Ubah status booking menjadi 'completed'
+     * - Ubah status console menjadi 'available'
+     */
     public function complete(Booking $booking)
     {
         $booking->status = 'completed';
         $booking->save();
-        return redirect()->route('admin.bookings.index')->with('success', 'Booking ditandai sebagai selesai.');
+
+        // Update status console menjadi 'available'
+        $booking->console->status = 'available';
+        $booking->console->save();
+
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking ditandai sebagai selesai dan console tersedia kembali.');
     }
 }
