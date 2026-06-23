@@ -38,7 +38,6 @@
                 <div class="hidden md:flex items-center gap-2">
                     <a href="#fasilitas" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Fasilitas</a>
                     <a href="#status-unit" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Status Unit</a>
-                    <a href="#menu" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Menu</a>
                     <a href="#konsol" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Konsol</a>
                     <a href="#lokasi" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Lokasi</a>
                 </div>
@@ -69,7 +68,6 @@
             <div class="px-4 py-3 space-y-1 bg-white/95 backdrop-blur-md">
                 <a href="#fasilitas" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-slate-100">Fasilitas</a>
                 <a href="#status-unit" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-slate-100">Status Unit</a>
-                <a href="#menu" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-slate-100">Menu</a>
                 <a href="#konsol" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-slate-100">Konsol</a>
                 <a href="#lokasi" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-slate-100">Lokasi</a>
                 <div class="pt-2 border-t border-slate-200 mt-2">
