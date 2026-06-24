@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Console;  // <-- TAMBAHKAN INI
 use App\Models\Booking;  // <-- TAMBAHKAN INI
 use Illuminate\Support\Facades\Auth; // <-- TAMBAHKAN INI
+use Carbon\Carbon;
 
 class BookingController extends Controller
 {
@@ -44,6 +45,16 @@ class BookingController extends Controller
         }
 
         $total_price = $hours * $console->price_per_hour;
+        
+        $hour = Carbon::parse($request->start_time)->hour;
+
+if ($hour >= 6 && $hour < 12) {
+    $shift = 'Pagi';
+} elseif ($hour >= 12 && $hour < 18) {
+    $shift = 'Siang';
+} else {
+    $shift = 'Malam';
+}
 
         Booking::create([
             'user_id' => Auth::id(), // Ganti menjadi Auth::id()
@@ -52,6 +63,7 @@ class BookingController extends Controller
             'end_time' => $request->end_time,
             'total_price' => $total_price,
             'status' => 'pending',
+             'shift' => $shift,
         ]);
 
         return redirect()->route('customer.history')->with('success', 'Booking berhasil dibuat! Menunggu konfirmasi admin.');

@@ -23,6 +23,23 @@ class DashboardController extends Controller
         $totalConsoles = Console::sum('stock');
         $totalCustomers = User::where('role', 'customer')->count();
 
+       $pagi = Booking::whereTime('start_time', '>=', '06:00:00')
+    ->whereTime('start_time', '<', '12:00:00')
+    ->whereIn('status', ['confirmed', 'completed'])
+    ->sum('total_price');
+
+$siang = Booking::whereTime('start_time', '>=', '12:00:00')
+    ->whereTime('start_time', '<', '18:00:00')
+    ->whereIn('status', ['confirmed', 'completed'])
+    ->sum('total_price');
+
+$malam = Booking::where(function ($q) {
+        $q->whereTime('start_time', '>=', '18:00:00')
+          ->orWhereTime('start_time', '<', '06:00:00');
+    })
+    ->whereIn('status', ['confirmed', 'completed'])
+    ->sum('total_price');
+
         // 2. Data untuk Grafik Pendapatan 7 Hari Terakhir
         $chartData = Booking::select(
             DB::raw('DATE(created_at) as date'),
@@ -59,6 +76,9 @@ class DashboardController extends Controller
             'todayBookings',
             'totalConsoles',
             'totalCustomers',
+            'pagi',
+            'siang',
+             'malam',
             'recentBookings',
             'chartLabels',
             'chartValues'

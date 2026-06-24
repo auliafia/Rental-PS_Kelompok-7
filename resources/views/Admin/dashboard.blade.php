@@ -4,69 +4,91 @@
     </x-slot>
 
     <!-- Stat Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-        <!-- Total Pendapatan -->
-        <div class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white rounded-lg shadow-lg p-6">
-            <div class="flex items-center">
-                <div class="bg-white bg-opacity-25 p-3 rounded-full flex items-center justify-center h-14 w-14">
-                    {{-- ===== UBAH BAGIAN INI ===== --}}
-                    <span class="text-xl font-bold text-white-600">Rp</span>
-                </div>
-                <div class="ml-4">
-                    <p class="text-lg font-semibold">Total Pendapatan</p>
-                    <p class="text-2xl font-bold">Rp {{ number_format($totalRevenue) }}</p>
-                </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+
+    <!-- Pendapatan Total 7 Hari Terakhir -->
+    <div class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white rounded-lg shadow-lg p-5">
+        <p class="text-base font-semibold mb-3">
+            Pendapatan Total
+        </p>
+
+        <div class="space-y-1 text-sm">
+            <div class="flex justify-between">
+                <span>Pagi</span>
+                <span>Rp {{ number_format($pagi) }}</span>
+            </div>
+
+            <div class="flex justify-between">
+                <span>Siang</span>
+                <span>Rp {{ number_format($siang) }}</span>
+            </div>
+
+            <div class="flex justify-between">
+                <span>Malam</span>
+                <span>Rp {{ number_format($malam) }}</span>
             </div>
         </div>
 
-        <!-- Booking Hari Ini -->
-        <div class="bg-gradient-to-br from-blue-400 to-cyan-500 text-white rounded-lg shadow-lg p-6">
-            <div class="flex items-center">
-                <div class="bg-white bg-opacity-25 p-3 rounded-full">
-                    <!-- Icon -->
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                    </svg>
-                </div>
-                <div class="ml-4">
-                    <p class="text-lg font-semibold">Booking Hari Ini</p>
-                    <p class="text-2xl font-bold">{{ $todayBookings }}</p>
-                </div>
-            </div>
-        </div>
+        <hr class="my-3 border-white/30">
 
-        <!-- Total Konsol -->
-        <div class="bg-gradient-to-br from-green-400 to-teal-500 text-white rounded-lg shadow-lg p-6">
-            <div class="flex items-center">
-                <div class="bg-white bg-opacity-25 p-3 rounded-full">
-                    <!-- Icon -->
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 011-1h1a2 2 0 100-4H7a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
-                    </svg>
-                </div>
-                <div class="ml-4">
-                    <p class="text-lg font-semibold">Total Unit Konsol</p>
-                    <p class="text-2xl font-bold">{{ $totalConsoles }}</p>
-                </div>
-            </div>
+        <div class="flex justify-between font-bold">
+            <span>Total</span>
+            <span>Rp {{ number_format($totalRevenue) }}</span>
         </div>
+    </div>
 
-        <!-- Total Pelanggan -->
-        <div class="bg-gradient-to-br from-yellow-400 to-orange-500 text-white rounded-lg shadow-lg p-6">
-            <div class="flex items-center">
-                <div class="bg-white bg-opacity-25 p-3 rounded-full">
-                    <!-- Icon -->
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                </div>
-                <div class="ml-4">
-                    <p class="text-lg font-semibold">Total Pelanggan</p>
-                    <p class="text-2xl font-bold">{{ $totalCustomers }}</p>
-                </div>
+    <!-- Booking Hari Ini -->
+    <div class="bg-gradient-to-br from-blue-400 to-cyan-500 text-white rounded-lg shadow-lg p-6">
+        <div class="flex items-center">
+            <div class="bg-white/20 p-3 rounded-full">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+            </div>
+
+            <div class="ml-4">
+                <p class="text-lg font-semibold">Booking Hari Ini</p>
+                <p class="text-3xl font-bold">{{ $todayBookings }}</p>
             </div>
         </div>
     </div>
+
+    <!-- Total Konsol -->
+    <div class="bg-gradient-to-br from-green-400 to-teal-500 text-white rounded-lg shadow-lg p-6">
+        <div class="flex items-center">
+            <div class="bg-white/20 p-3 rounded-full">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 011-1h1a2 2 0 100-4H7a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                </svg>
+            </div>
+
+            <div class="ml-4">
+                <p class="text-lg font-semibold">Total Unit Konsol</p>
+                <p class="text-3xl font-bold">{{ $totalConsoles }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Pelanggan -->
+    <div class="bg-gradient-to-br from-yellow-400 to-orange-500 text-white rounded-lg shadow-lg p-6">
+        <div class="flex items-center">
+            <div class="bg-white/20 p-3 rounded-full">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+
+            <div class="ml-4">
+                <p class="text-lg font-semibold">Total Pelanggan</p>
+                <p class="text-3xl font-bold">{{ $totalCustomers }}</p>
+            </div>
+        </div>
+    </div>
+
+</div>
 
     <!-- Main Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
