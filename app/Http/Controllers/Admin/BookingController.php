@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Notifications\BookingConfirmed;
 use App\Notifications\BookingCancelled;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 class BookingController extends Controller
 {
@@ -18,28 +20,79 @@ class BookingController extends Controller
     {
         $query = Booking::with(['user', 'console']);
 
-        // Filter berdasarkan status
-        if ($request->filled('status') && $request->status !== '') {
-            $query->where('status', $request->status);
+        // Filter berdasarkan rentang tanggal start_time
+        if ($request->filled('start_date')) {
+            try {
+                $start = Carbon::parse($request->start_date)->startOfDay();
+                $query->where('start_time', '>=', $start);
+            } catch (\Exception $e) {
+                // ignore invalid date
+            }
         }
 
-        // Search berdasarkan nama pelanggan
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->whereHas('user', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%");
-            })->orWhereHas('console', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%");
-            });
+        if ($request->filled('end_date')) {
+            try {
+                $end = Carbon::parse($request->end_date)->endOfDay();
+                $query->where('start_time', '<=', $end);
+            } catch (\Exception $e) {
+                // ignore invalid date
+            }
         }
 
         // Pagination
-        $bookings = $query->latest()->paginate(10);
+        $bookings = $query->latest()->paginate(10)->withQueryString();
 
-        // Get status untuk filter dropdown
-        $statuses = ['unpaid', 'confirmed', 'completed', 'cancelled'];
+        // Get status untuk compatibility (not used in view currently)
+        $statuses = ['unpaid', 'waiting_payment', 'waiting_verification', 'pending', 'confirmed', 'completed', 'cancelled'];
 
         return view('admin.bookings.index', compact('bookings', 'statuses'));
+    }
+
+    /**
+     * Generate PDF report berdasarkan rentang tanggal
+     */
+    public function report(Request $request)
+    {
+        $start = null;
+        $end = null;
+
+        if ($request->filled('start_date')) {
+            try {
+                $start = Carbon::parse($request->start_date)->startOfDay();
+            } catch (\Exception $e) {
+                $start = null;
+            }
+        }
+
+        if ($request->filled('end_date')) {
+            try {
+                $end = Carbon::parse($request->end_date)->endOfDay();
+            } catch (\Exception $e) {
+                $end = null;
+            }
+        }
+
+        $query = Booking::with(['user', 'console']);
+        if ($start) $query->where('start_time', '>=', $start);
+        if ($end) $query->where('start_time', '<=', $end);
+
+        $bookings = $query->orderBy('start_time', 'asc')->get();
+
+        $totalBookings = $bookings->count();
+        $totalRevenue = $bookings->whereIn('status', ['confirmed', 'completed'])->sum('total_price');
+
+        $pdf = Pdf::loadView('admin.bookings.report', [
+            'bookings' => $bookings,
+            'totalBookings' => $totalBookings,
+            'totalRevenue' => $totalRevenue,
+            'startDate' => $start ? $start->toDateString() : null,
+            'endDate' => $end ? $end->toDateString() : null,
+            'printedAt' => Carbon::now()->format('d-m-Y'),
+        ])->setPaper('a4', 'portrait');
+
+        $filename = 'laporan-booking-' . Carbon::now()->format('Y-m-d') . '.pdf';
+
+        return $pdf->download($filename);
     }
 
     /**

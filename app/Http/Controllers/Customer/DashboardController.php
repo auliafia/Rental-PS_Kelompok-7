@@ -30,8 +30,29 @@ class DashboardController extends Controller
             }
         }
 
-        // Kode yang sudah ada sebelumnya
-        $bookings = Booking::where('user_id', Auth::id())->latest()->get();
+        // Filter berdasarkan rentang tanggal start_time milik user yg login
+        $query = Booking::where('user_id', Auth::id());
+
+        if ($request->filled('start_date')) {
+            try {
+                $start = \Carbon\Carbon::parse($request->start_date)->startOfDay();
+                $query->where('start_time', '>=', $start);
+            } catch (\Exception $e) {
+                // ignore
+            }
+        }
+
+        if ($request->filled('end_date')) {
+            try {
+                $end = \Carbon\Carbon::parse($request->end_date)->endOfDay();
+                $query->where('start_time', '<=', $end);
+            } catch (\Exception $e) {
+                // ignore
+            }
+        }
+
+        $bookings = $query->latest()->paginate(10)->withQueryString();
+
         return view('customer.history', compact('bookings'));
     }
     // ===== AKHIR DARI EDIT =====

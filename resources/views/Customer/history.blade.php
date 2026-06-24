@@ -31,6 +31,20 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
+                    <form action="{{ route('customer.history') }}" method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 items-end">
+                        <div>
+                            <label class="block text-sm text-gray-700 mb-1">Tanggal Awal</label>
+                            <input type="date" name="start_date" value="{{ request('start_date') }}" class="w-full px-3 py-2 border rounded" />
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-700 mb-1">Tanggal Akhir</label>
+                            <input type="date" name="end_date" value="{{ request('end_date') }}" class="w-full px-3 py-2 border rounded" />
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Cari</button>
+                            <a href="{{ route('customer.history') }}" class="px-4 py-2 bg-gray-300 rounded">Reset</a>
+                        </div>
+                    </form>
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
@@ -127,6 +141,10 @@
                             </tbody>
                         </table>
                     </div>
+                    <div class="mt-4 text-sm text-gray-600">
+                        Showing {{ $bookings->firstItem() ?? 0 }} to {{ $bookings->lastItem() ?? 0 }} of {{ $bookings->total() }} results
+                    </div>
+                    <div class="mt-2">{{ $bookings->links() }}</div>
                 </div>
             </div>
         </div>
